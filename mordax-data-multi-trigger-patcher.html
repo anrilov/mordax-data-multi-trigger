@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mordax Data beta 4: патчер</title>
+<title>Mordax Data: патчер</title>
 <style>body{font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;background:#111;color:#eee}
 h1{font-size:26px;line-height:1.2}#drop{display:block;border:2px dashed #9acd32;border-radius:12px;padding:40px 20px;text-align:center;cursor:pointer;margin:24px 0}
 #drop.over{background:#1d2a08}input{position:absolute;opacity:0;width:1px;height:1px}input:focus+span{outline:2px solid #fff}
 #msg{min-height:3em;font-weight:600}.bad{color:#ff8a7a}.ok{color:#b7e34f}small{color:#aaa}</style></head><body>
-<h1>Mordax Data beta 4: свой триггер и своё время на каждый канал</h1>
+<h1>Mordax Data: свой триггер и своё время на каждый канал</h1>
 <p>Выбери официальный файл прошивки <b>DS010205.bin</b> (версия SYS 01.02.05). Страница проверит его и отдаст изменённый файл с тем же именем. Всё происходит на твоём компьютере, файл никуда не отправляется.</p>
 <label id="drop"><input type="file" id="f" accept=".bin"><span>Нажми или перетащи сюда DS010205.bin</span></label>
 <p id="msg" role="status"></p>
@@ -17,7 +17,7 @@ function sha(b){let h=[1779033703,3144134277,1013904242,2773480762,1359893119,26
 const r=(x,k)=>x>>>k|x<<32-k,w=new Uint32Array(64);for(let p=0;p<m.length;p+=64){for(let i=0;i<64;i++)w[i]=i<16?v.getUint32(p+i*4):w[i-16]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-7]+(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10);
 let[a,b,c,d,e,f,g,q]=h;for(let i=0;i<64;i++){const t=q+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&b^a&c^b&c)|0;q=g;g=f;f=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0}
 h=h.map((x,i)=>x+[a,b,c,d,e,f,g,q][i]|0)}return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
-function patch(b){if(b.length!==L)return"Это не DS010205.bin версии 01.02.05: размер файла другой.";const s=sha(b);if(s===N)return"Этот файл уже изменён, beta 4 в нём есть.";if(s!==S)return"Файл не совпадает с официальным DS010205.bin 01.02.05. Скачай его заново.";
+function patch(b){if(b.length!==L)return"Это не DS010205.bin версии 01.02.05: размер файла другой.";const s=sha(b);if(s===N)return"Этот файл уже изменён, новые функции в нём есть.";if(s!==S)return"Файл не совпадает с официальным DS010205.bin 01.02.05. Скачай его заново.";
 const o=b.slice();for(const[p,d]of R){const t=atob(d);for(let i=0;i<t.length;i++)o[p+i]=t.charCodeAt(i)}return sha(o)===N?o:"Внутренняя ошибка: результат не сошёлся с контрольной суммой."}
 if(typeof document!=="undefined"){const M=document.getElementById("msg"),D=document.getElementById("drop"),I=document.getElementById("f");
 async function go(f){if(!f)return;const r=patch(new Uint8Array(await f.arrayBuffer()));if(typeof r==="string"){M.className="bad";M.textContent=r;return}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mordax Data: свой триггер и своё время на каждый канал</title>
-<meta name="description" content="Неофициальная бета для осциллографа Mordax Data: отдельный TIME и SOURCE у каждого из четырёх каналов.">
+<meta name="description" content="Неофициальная прошивка для модуля осциллографа Mordax Data: отдельный TIME и SOURCE у каждого из четырёх каналов.">
 <style>
 :root{--bg:#101112;--fg:#ececea;--dim:#a3a5a2;--line:#33363a;--acc:#9acd32}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -18,7 +18,7 @@ ul.ch{list-style:none;padding:0}ul.ch li{padding-left:18px;position:relative}ul.
 input{position:absolute;opacity:0;width:1px;height:1px}#drop:focus-within{outline:3px solid var(--fg);outline-offset:3px}#msg{min-height:3.2em;font-weight:600}.bad{color:#ff8a7a}.ok{color:#b7e34f}footer{color:var(--dim);font-size:15px;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
 </style></head><body><main>
 <h1>Mordax Data: свой триггер и своё время на каждый канал</h1>
-<p class="lead">Неофициальная бета 4 для осциллографа Mordax Data на основе прошивки 01.02.05. Каждый из четырёх каналов получает собственный TIME и собственный источник триггера.</p>
+<p class="lead">Неофициальная прошивка для модуля осциллографа Mordax Data на основе версии 01.02.05. Каждый из четырёх каналов получает собственный TIME и собственный источник триггера.</p>
 <a class="btn" href="#patch">Перейти к патчеру</a>
 <h2>Что нового</h2>
 <p>В родной прошивке TIME и источник триггера общие на все каналы: стоит волна в одном, в остальных она бежит. Здесь у каждого канала свои настройки.</p>
@@ -30,8 +30,8 @@ input{position:absolute;opacity:0;width:1px;height:1px}#drop:focus-within{outlin
 <div class="pic"><img src="menus.png" width="1940" height="400" alt="Новые меню: слева TRIGGER со строками SOURCE1–SOURCE4, справа TIME с четырьмя каналами"></div>
 <h3>Меню TIME</h3>
 <p>Кнопка TIME открывает четыре строки, по одной на канал.</p>
-<ol><li>Поверни ручку, чтобы выбрать канал.</li><li>Нажми на ручку и покрути, чтобы поменять TIME этого канала.</li><li>Нажми ещё раз, чтобы закончить.</li></ol>
-<p>Если крутить ручку, держа её нажатой, меняются сразу все четыре. Когда значения разные, на кнопке написано MULTI.</p>
+<ol><li>Поверни энкодер, чтобы выбрать канал.</li><li>Нажми на энкодер и покрути, чтобы поменять TIME этого канала.</li><li>Нажми ещё раз, чтобы закончить.</li></ol>
+<p>Если крутить энкодер, держа его нажатым, меняются сразу все четыре. Когда значения разные, на кнопке написано MULTI.</p>
 <h3>Меню TRIGGER</h3>
 <ul><li><b>MODE.</b> NORM включает триггер. В AUTO триггера нет ни у одного канала, как и в родной прошивке.</li>
 <li><b>SOURCE1–SOURCE4.</b> Источник для каждого канала: CH1–CH4 или OFF. По умолчанию каждый канал следит за собой.</li>
@@ -51,7 +51,7 @@ input{position:absolute;opacity:0;width:1px;height:1px}#drop:focus-within{outlin
 <li>XY и курсоры времени считают по TIME первого канала.</li>
 <li>100us и 50us нагружают процессор сильнее, экран может обновляться медленнее. Точность шкалы там приборами не измеряли.</li></ul>
 <h3>Что проверено</h3>
-<p>Бета работает на одном живом модуле с системой 01.02.05. Запись, триггер и меню также проверены в эмуляторе. Сохранение новых настроек в слоты памяти отдельно не проверяли, на других ревизиях модуля бету не запускали.</p>
+<p>Прошивка работает на одном живом модуле с системой 01.02.05. Запись, триггер и меню также проверены в эмуляторе. Сохранение новых настроек в слоты памяти отдельно не проверяли, на других ревизиях модуля прошивку не запускали.</p>
 <h2>Установка</h2>
 <p class="warn">Это неофициальная модификация, Mordax к ней отношения не имеет. Каждый ставит её на свой риск.</p>
 <ol><li>Выключи модуль и достань карту microSD. Она стоит <a href="https://www.manualslib.com/manual/2811899/Mordax-Data.html">в левом нижнем углу платы сзади</a>: нажми на неё, и она выйдет.</li>
@@ -62,12 +62,12 @@ input{position:absolute;opacity:0;width:1px;height:1px}#drop:focus-within{outlin
 <li>Вставь карту в выключенный модуль и включи питание. Модуль обновится при запуске. Не выключай его, пока обновление идёт.</li></ol>
 <h3>Как вернуть родную прошивку</h3>
 <p>Положи на карту официальный DS010205.bin и включи модуль. Если в меню TRIGGER после этого стоит странный SOURCE, выбери канал заново.</p>
-<p>Номер версии в модуле не меняется, он остаётся 01.02.05. Бету легко узнать по строкам SOURCE1–SOURCE4 в меню TRIGGER.</p>
+<p>Номер версии в модуле не меняется, он остаётся 01.02.05. Эту прошивку легко узнать по строкам SOURCE1–SOURCE4 в меню TRIGGER.</p>
 <h2 id="patch">Патчер</h2>
 <p>Патчер проверит файл и внесёт в него изменения. Всё происходит в браузере на твоём компьютере, файл никуда не отправляется. Самой прошивки Mordax на этой странице нет, только наши изменения.</p>
 <label id="drop"><input type="file" id="f" accept=".bin"><span>Перетащи сюда официальный <b>DS010205.bin</b><br>или нажми, чтобы выбрать</span></label>
 <p id="msg" role="status"></p>
-<p>Нужен вариант без интернета? <a href="mordax-data-beta4-patcher.html" download>Скачай патчер одним файлом</a>.</p>
+<p>Нужен вариант без интернета? <a href="mordax-data-multi-trigger-patcher.html" download>Скачай патчер одним файлом</a>.</p>
 <footer>Mordax и Mordax Data принадлежат их владельцам. Проект некоммерческий и с Mordax не связан.</footer>
 </main>
 <script>
@@ -77,7 +77,7 @@ function sha(b){let h=[1779033703,3144134277,1013904242,2773480762,1359893119,26
 const r=(x,k)=>x>>>k|x<<32-k,w=new Uint32Array(64);for(let p=0;p<m.length;p+=64){for(let i=0;i<64;i++)w[i]=i<16?v.getUint32(p+i*4):w[i-16]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-7]+(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10);
 let[a,b,c,d,e,f,g,q]=h;for(let i=0;i<64;i++){const t=q+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&b^a&c^b&c)|0;q=g;g=f;f=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0}
 h=h.map((x,i)=>x+[a,b,c,d,e,f,g,q][i]|0)}return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
-function patch(b){if(b.length!==L)return"Это не DS010205.bin версии 01.02.05: размер файла другой.";const s=sha(b);if(s===N)return"Этот файл уже изменён, beta 4 в нём есть.";if(s!==S)return"Файл не совпадает с официальным DS010205.bin 01.02.05. Скачай его заново.";
+function patch(b){if(b.length!==L)return"Это не DS010205.bin версии 01.02.05: размер файла другой.";const s=sha(b);if(s===N)return"Этот файл уже изменён, новые функции в нём есть.";if(s!==S)return"Файл не совпадает с официальным DS010205.bin 01.02.05. Скачай его заново.";
 const o=b.slice();for(const[p,d]of R){const t=atob(d);for(let i=0;i<t.length;i++)o[p+i]=t.charCodeAt(i)}return sha(o)===N?o:"Внутренняя ошибка: результат не сошёлся с контрольной суммой."}
 if(typeof document!=="undefined"){const M=document.getElementById("msg"),D=document.getElementById("drop"),I=document.getElementById("f");
 async function go(f){if(!f)return;const r=patch(new Uint8Array(await f.arrayBuffer()));if(typeof r==="string"){M.className="bad";M.textContent=r;return}
