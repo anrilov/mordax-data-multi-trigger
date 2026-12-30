@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mordax Data: свой триггер и своё время на каждый канал</title>
-<meta name="description" content="Неофициальная прошивка для модуля осциллографа Mordax Data: отдельный TIME и SOURCE у каждого из четырёх каналов.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mordax Data: a separate trigger and time base for every channel</title>
+<meta name="description" content="Unofficial firmware for the Mordax Data oscilloscope module: separate TIME and SOURCE for each of the four channels.">
 <style>
 :root{--bg:#101112;--fg:#ececea;--dim:#a3a5a2;--line:#33363a;--acc:#9acd32}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -17,58 +17,59 @@ ul.ch{list-style:none;padding:0}ul.ch li{padding-left:18px;position:relative}ul.
 #drop{display:block;border:2px dashed var(--acc);border-radius:12px;padding:52px 20px;text-align:center;cursor:pointer;margin:20px 0;font-size:19px}#drop.over,#drop:hover{background:#1b2410}
 input{position:absolute;opacity:0;width:1px;height:1px}#drop:focus-within{outline:3px solid var(--fg);outline-offset:3px}#msg{min-height:3.2em;font-weight:600}.bad{color:#ff8a7a}.ok{color:#b7e34f}footer{color:var(--dim);font-size:15px;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
 </style></head><body><main>
-<h1>Mordax Data: свой триггер и своё время на каждый канал</h1>
-<p class="lead">Неофициальная прошивка для модуля осциллографа Mordax Data на основе версии 01.02.05. Каждый из четырёх каналов получает собственный TIME и собственный источник триггера.</p>
-<a class="btn" href="#patch">Перейти к патчеру</a>
-<h2>Что нового</h2>
-<p>В родной прошивке TIME и источник триггера общие на все каналы: стоит волна в одном, в остальных она бежит. Здесь у каждого канала свои настройки.</p>
-<ul class="ch"><li><b>Свой триггер.</b> Четыре независимых сигнала стоят на экране одновременно.</li>
-<li><b>Своё время.</b> Аудио на CH1 и CH2 видно на 1ms, а медленный LFO на CH3 в это же время на 200ms.</li>
-<li><b>Общий источник, когда он нужен.</b> Если дать двум каналам один SOURCE и одинаковый TIME, сохраняется фаза между ними, и волны можно сравнивать.</li>
-<li><b>Бегущая лента.</b> Канал с выключенным триггером на медленном TIME непрерывно ползёт справа налево.</li></ul>
-<h2>Как пользоваться</h2>
-<div class="pic"><img src="menus.png" width="1940" height="400" alt="Новые меню: слева TRIGGER со строками SOURCE1–SOURCE4, справа TIME с четырьмя каналами"></div>
-<h3>Меню TIME</h3>
-<p>Кнопка TIME открывает четыре строки, по одной на канал.</p>
-<ol><li>Поверни энкодер, чтобы выбрать канал.</li><li>Нажми на энкодер и покрути, чтобы поменять TIME этого канала.</li><li>Нажми ещё раз, чтобы закончить.</li></ol>
-<p>Если крутить энкодер, держа его нажатым, меняются сразу все четыре. Когда значения разные, на кнопке написано MULTI.</p>
-<h3>Меню TRIGGER</h3>
-<ul><li><b>MODE.</b> NORM включает триггер. В AUTO триггера нет ни у одного канала, как и в родной прошивке.</li>
-<li><b>SOURCE1–SOURCE4.</b> Источник для каждого канала: CH1–CH4 или OFF. По умолчанию каждый канал следит за собой.</li>
-<li><b>Напряжение справа от источника.</b> Уровень срабатывания. Он принадлежит источнику, поэтому у двух каналов с одним SOURCE уровень общий.</li>
-<li><b>EDGE.</b> Фронт, общий для всех.</li></ul>
-<h3>Готовые настройки</h3>
-<div class="tw"><table><tr><th>Задача</th><th>TIME</th><th>SOURCE</th></tr>
-<tr><td>Четыре разных сигнала, все стоят</td><td>Любой, можно одинаковый</td><td>Свой канал у каждого</td></tr>
-<tr><td>Аудио и медленный LFO вместе</td><td>Аудио 1ms, LFO 200ms</td><td>Аудио: свой канал, LFO: OFF</td></tr>
-<tr><td>Сравнить фазу двух сигналов</td><td>Одинаковый у обоих</td><td>Один и тот же у обоих</td></tr>
-<tr><td>Огибающая по клоку</td><td>Одинаковый у обоих</td><td>У обоих канал с клоком</td></tr></table></div>
-<p style="margin-top:16px">Во всех случаях MODE стоит на NORM.</p>
-<h2>Ограничения</h2>
-<ul><li>Лента (OFF) работает на TIME 100ms и медленнее, и только пока TIME у каналов разные.</li>
-<li>Медленный канал с триггером обновляется рывками: он ждёт, пока сигнал пересечёт уровень. Для LFO обычно удобнее OFF.</li>
-<li>Очень медленная волна может не встать, если на экран не помещается целый период. Поставь TIME медленнее.</li>
-<li>XY и курсоры времени считают по TIME первого канала.</li>
-<li>100us и 50us нагружают процессор сильнее, экран может обновляться медленнее. Точность шкалы там приборами не измеряли.</li></ul>
-<h3>Что проверено</h3>
-<p>Прошивка работает на одном живом модуле с системой 01.02.05. Запись, триггер и меню также проверены в эмуляторе. Сохранение новых настроек в слоты памяти отдельно не проверяли, на других ревизиях модуля прошивку не запускали.</p>
-<h2>Установка</h2>
-<p class="warn">Это неофициальная модификация, Mordax к ней отношения не имеет. Каждый ставит её на свой риск.</p>
-<ol><li>Выключи модуль и достань карту microSD. Она стоит <a href="https://www.manualslib.com/manual/2811899/Mordax-Data.html">в левом нижнем углу платы сзади</a>: нажми на неё, и она выйдет.</li>
-<li>Скопируй всё содержимое карты на компьютер. Это резервная копия.</li>
-<li>Скачай официальный DS010205.bin по ссылке из <a href="https://brandon-fessler.squarespace.com/news/2023/3/14/data-firmware-sys-010205">новости о версии 01.02.05</a>.</li>
-<li>Дай этот файл <a href="#patch">патчеру внизу страницы</a>. Он сохранит изменённый файл с тем же именем.</li>
-<li>Положи изменённый DS010205.bin в корень карты вместо прежнего. Других файлов DS*.bin в корне быть не должно.</li>
-<li>Вставь карту в выключенный модуль и включи питание. Модуль обновится при запуске. Не выключай его, пока обновление идёт.</li></ol>
-<h3>Как вернуть родную прошивку</h3>
-<p>Положи на карту официальный DS010205.bin и включи модуль. Если в меню TRIGGER после этого стоит странный SOURCE, выбери канал заново.</p>
-<p>Номер версии в модуле не меняется, он остаётся 01.02.05. Эту прошивку легко узнать по строкам SOURCE1–SOURCE4 в меню TRIGGER.</p>
-<h2 id="patch">Патчер</h2>
-<p>Патчер проверит файл и внесёт в него изменения. Всё происходит в браузере на твоём компьютере, файл никуда не отправляется. Самой прошивки Mordax на этой странице нет, только наши изменения.</p>
-<label id="drop"><input type="file" id="f" accept=".bin"><span>Перетащи сюда официальный <b>DS010205.bin</b><br>или нажми, чтобы выбрать</span></label>
+<p style="margin:0 0 24px"><a href="ru.html" lang="ru">Русская версия</a></p>
+<h1>Mordax Data: a separate trigger and time base for every channel</h1>
+<p class="lead">Unofficial firmware for the Mordax Data oscilloscope module, based on version 01.02.05. Each of the four channels gets its own TIME and its own trigger source.</p>
+<a class="btn" href="#patch">Go to the patcher</a>
+<h2>What's new</h2>
+<p>In the original firmware all channels share one TIME and one trigger source: when the wave in one channel stands still, unrelated waves in the others keep running. Here every channel has its own settings.</p>
+<ul class="ch"><li><b>Separate triggers.</b> Four independent signals can stand still on the screen at the same time.</li>
+<li><b>Separate time bases.</b> Watch audio on CH1 and CH2 at 1ms while a slow LFO on CH3 is shown at 200ms.</li>
+<li><b>A shared source when you need one.</b> Give two channels the same SOURCE and the same TIME, and the phase between them is preserved, so you can compare the waves.</li>
+<li><b>Rolling display.</b> A channel with its trigger off and a slow TIME scrolls continuously from right to left.</li></ul>
+<h2>How to use it</h2>
+<div class="pic"><img src="menus.png" width="1940" height="400" alt="The new menus: TRIGGER with rows SOURCE1–SOURCE4 on the left, TIME with four channels on the right"></div>
+<h3>TIME menu</h3>
+<p>The TIME button opens four rows, one per channel.</p>
+<ol><li>Turn the encoder to select a channel.</li><li>Press the encoder and turn it to change the TIME of that channel.</li><li>Press again to finish.</li></ol>
+<p>Turning the encoder while holding it down changes all four at once. When the values differ, the button reads MULTI.</p>
+<h3>TRIGGER menu</h3>
+<ul><li><b>MODE.</b> NORM turns the trigger on. In AUTO no channel is triggered, same as in the original firmware.</li>
+<li><b>SOURCE1–SOURCE4.</b> The source for each channel: CH1–CH4 or OFF. By default every channel follows itself.</li>
+<li><b>The voltage to the right of the source.</b> The trigger level. It belongs to the source, so two channels with the same SOURCE share one level.</li>
+<li><b>EDGE.</b> The trigger edge, shared by all channels.</li></ul>
+<h3>Example settings</h3>
+<div class="tw"><table><tr><th>Task</th><th>TIME</th><th>SOURCE</th></tr>
+<tr><td>Four different signals, all standing still</td><td>Any, can be the same</td><td>Each channel's own</td></tr>
+<tr><td>Audio and a slow LFO together</td><td>Audio 1ms, LFO 200ms</td><td>Audio: its own channel, LFO: OFF</td></tr>
+<tr><td>Comparing the phase of two signals</td><td>Same for both</td><td>Same for both</td></tr>
+<tr><td>An envelope against a clock</td><td>Same for both</td><td>The clock channel for both</td></tr></table></div>
+<p style="margin-top:16px">In all cases MODE is set to NORM.</p>
+<h2>Limitations</h2>
+<ul><li>Rolling (OFF) works at a TIME of 100ms and slower, and only while the channels have different TIME values.</li>
+<li>A slow channel with a trigger updates in jumps, because it waits for the signal to cross the level. OFF is usually more convenient for LFOs.</li>
+<li>A very slow wave may not stand still if a whole period does not fit on the screen. Set a slower TIME.</li>
+<li>XY and the time cursors use the TIME of channel 1.</li>
+<li>100us and 50us load the processor more, so the screen may update more slowly. The accuracy of the scale at these settings has not been measured with instruments.</li></ul>
+<h3>What has been tested</h3>
+<p>The firmware runs on one real module with system 01.02.05. Acquisition, triggering and the menus were also tested in an emulator. Saving the new settings to memory slots has not been tested separately, and the firmware has not been run on other revisions of the module.</p>
+<h2>Installation</h2>
+<p class="warn">This is an unofficial modification and Mordax has nothing to do with it. You install it at your own risk.</p>
+<ol><li>Power the module off and take out the microSD card. It sits <a href="https://www.manualslib.com/manual/2811899/Mordax-Data.html">in the lower left corner of the board, at the back</a>: push it in and it will pop out.</li>
+<li>Copy the whole contents of the card to your computer. This is your backup.</li>
+<li>Download the official DS010205.bin using the link in the <a href="https://brandon-fessler.squarespace.com/news/2023/3/14/data-firmware-sys-010205">news post about version 01.02.05</a>.</li>
+<li>Give this file to the <a href="#patch">patcher at the bottom of the page</a>. It will save a modified file with the same name.</li>
+<li>Put the modified DS010205.bin in the root of the card in place of the previous one. There must be no other DS*.bin files in the root.</li>
+<li>Insert the card into the powered-off module and turn the power on. The module updates itself at startup. Do not turn it off while the update is running.</li></ol>
+<h3>Going back to the original firmware</h3>
+<p>Put the official DS010205.bin on the card and power the module on. If the TRIGGER menu then shows a strange SOURCE, select the channel again.</p>
+<p>The version number in the module does not change, it stays 01.02.05. You can recognise this firmware by the SOURCE1–SOURCE4 rows in the TRIGGER menu.</p>
+<h2 id="patch">Patcher</h2>
+<p>The patcher checks the file and applies the changes to it. Everything happens in the browser on your computer, and the file is not sent anywhere. This page does not contain the Mordax firmware itself, only our changes.</p>
+<label id="drop"><input type="file" id="f" accept=".bin"><span>Drop the official <b>DS010205.bin</b> here<br>or click to choose it</span></label>
 <p id="msg" role="status"></p>
-<p>Нужен вариант без интернета? <a href="mordax-data-multi-trigger-patcher.html" download>Скачай патчер одним файлом</a>.</p>
-<footer>Mordax и Mordax Data принадлежат их владельцам. Проект некоммерческий и с Mordax не связан.</footer>
+<p>Need an offline version? <a href="mordax-data-multi-trigger-patcher.html" download>Download the patcher as a single file</a>.</p>
+<footer>Mordax and Mordax Data belong to their respective owners. This is a non-commercial project and is not affiliated with Mordax.</footer>
 </main>
 <script>
 const R=[[29684,"DPBc+g=="],[29994,"+4I="],[31210,"C/Bh/w=="],[31522,"+4E="],[31568,"8LUDry3pAAdD9tQUwvIABCFoASlr0IBGDPDq/gQoDdFf6shwY9BC8qRgwvIAAAAhQQ=="],[31618,"AyHA"],[31622,"CIABcFg="],[31628,"Q/bQGsLyAApC8qRpqvUbYbjxAw8E60ADT/AADMLyAAm4vwnxFAEciV/qyHMIv0/wlgxP6swGButAAAAjCERP8AIOAL8w+DMQ2vgAYNr4AFCZ+AAgASoR0aFCT/AAAU/wAAI4vwEhiL8BIgAuCL8KRgEqCL+J+ADgDuAAv6FCT/AAAU/wAAIovwEhmL8BIgAtCL8KRgEqA9ABM5Yr0tEI4AMgifgAAAzrAwDJ+AQAyfgIgL3oAAfwvQEg//eDvwIg//eAvwMg//d9vwQg//d6v/C1A68t6QAPh7BD9sgawvIACpr43AJC8qBkBijC8g=="],[31867,"BAjRIHgCOAcoBNhACAzwT/7K+AQATPIAC8LyAQvb+ACQQ/IzBcT2VFUP8Bj+ACg+0A/wTP6ARgAlA6wBRgKQAL/a+AwAASgB"],[31940,"BCYD4ChGDPAu/gZGKEZE+CU="],[31958,"DPAV/kDqCBAA64AAATUELQDrBgjn0UPyMw=="],[31984,"xPZUUIFFKdFC8qBgwvIAAMFo2vgQAAAoAkYYvwEidykj0dv4DBCIRUDw+4AAKADw9YABIMv4EADr4KlFC9EAIMv4AAAgceBg2vgAAEPy5THA9gEBiEfa+Aw="],[32074,"2+Da+BAAACgYvwEgAZAA4A=="],[32091,"kgEgT/ABCwCQTPIABk/wAArC8gEGRvgUq0/0lnkAJQC/KEYM8MH9u/EADwLR8X+IQg=="],[32141,"0AEhsXdD9oASwPYCAlT4JRDwd1I="],[32162,"ICAFOAsohvggEMbp"],[32175,"osb4CKCG+B2gxvgQoIb4HKAov0pGjUIIv0pGBCkF8QEFCL9KRnJhBC0G8nxmztECmkP2gBDA9gIAUA=="],[32234,"IgBM8gALAJvC8gELy/gEABhGy/gMgAArGL8CIELyoGHL+AgAdyDC8gAByGA="],[32279,"IAhxQ/IzAMT2VFDL+AAAK7FD8uUxwPYBARBGiEc="],[32309,"mAAoy/gQAGHR2/gIAAAoXdFM8jZBQfY8Uk/wAAzC8gEBwvIAAkDyfG5P8AAIAL8I+w61lfg0AAQoB9GV+DMABihP8AAAOL8BIADgACAsRhT4MD+DsXi5ACAAvzH4EDAi+DAwATCw9ZZ/99GE+ADAhfgywCLgAL+V+DIwy7HsaQAjpPIrEAC/xhg="],[32447,"Lti/ASZv818mBetGBjY2ACwIvwXxLgY2iCL4M2ABM7P1ln/r0QTgGLHoaQAo4dEAvwjxAQgB8nxhuPEEDwLxAgKw0QAgB7C96AAP8L0="],[32525,"+BAAeLE="],[32531,"kgKZQ/aAEsD2AgLb+AQAUvghEE/wAAtAGhi/ASAX5wAgy/gQAIHnTPIAAMLyAQAAaEPyMwHE9lRRiEIPvwAgQ/bUEMLyAAAAaHBHgLVvRkT2lQDA9gIAgEdD9pIQwvIAAAAhAYABggGEAYaAvQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],[32686,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],[32765,"AA=="],[32767,"AAAAAAAAAAAAAAA="],[32779,"AAAA"],[32783,"AAAA"],[32787,"AAAA"],[32791,"AA=="],[79732,"+Q=="],[79734,"+HEA8AK68LUDry3pAAuCsA5GuWiYRoFGAilP9v90DNABKQjRSPYFBcD2AgVIRjFGDCMAlKhHACUN4Ej2BQDA9gIAAPWgdUg="],[79806,"MUYMIwCUqEcAJE/2/3XxHED2xBNJ8tkGwvIAA8D2AgZIRkJGzekARbBHArC96AAL8L3wtQOvLekAC4KwSPYFCU/2/3zA9gIJmEYVRg5GBEbN+ADAyEdgHHEcqh6o8QIDCfWgdg=="],[79907,"JQCVsEcCsL3oAAvwvfC1A69N+AS9T/YLNAElwPYBBAC/KEYB8F34BkYAIA=="],[79951,"8Fn4hkIL0QE1"],[79961,"LfPRACA="],[79967,"8FH4RfawQcD2BAFR+CBAIEZd+AS78L3U1BC1ACAD8Pj+A0YQKxC9ELUBIAPw8f4DRhA="],[80018,"EL0QtQAg9Pfg+QNGECsQvRC1ACD090g="],[80044,"ECsQvRC1AA=="],[80052,"BPBI+ANGECsQvRC1ACD/97X/Aw=="],[80072,"ECsQvQDuEAoA"],[80082,"GEftIAIIAAAAAAAA"],[80095,"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="],[80140,"BCgCv0/26iDA9gEAcEdF9vBBwPYEAVH4IABwR/C1A68t6QAPh7BC8qNhQ/IfAMLyAAHC8gAADHgFeAy5ASQMcEX2sA=="],[80208,"qiCSIVwiNiPA9gQG//dI/2geRfawSM3pBEBgHqb1qnrRJgAkwPYECE8="],[80250,"AAsDlQaQCOuEAAJsOg=="],[80264,"JFtA9sQTzekAW0ny2QUwRpYhwvIAA8D2AgUE8QEJqEcgRgDwq/9Y+CAwBZgBJaBCCL8CJQaYuiGgQjBGT/AyAhi/XUY="],[80333,"lf/31f4MPrnxBA9M"],[80346,"0dFD9qhAwvIAAAabAXhA9sQSwvIAAgEpAtFP"],[80374,"/zkF4AB4Ajiw+oDwT+pQGd34DLCS+MmAS/J1NhhGu/EAD8D2AgYU0bjxAA8R0ASYQvI="],[80425,"ZaDrCQBBHgMpwvIABZi/KHAAIAAksEcAKE3QKXg="],[80456,"APBc/7nxAA8="],[80465,"8AAEL9AQ6wkFLNQPLSrcQ/aSGsLyAAoK8RAGASQAvyA="],[80498,"APBH/wEwATQELAY="],[80510,"EAv20QSabw=="],[80518,"DwFL8nU2aBwB6wIRACLA9gIGuPEADxi/kUIF0QAqDL/K"],[80552,"NlAC+AoAEDJAKvHRAyQAILBHKLEEmbvxAA8YvwA="],[80582,"BuC58Q=="],[80587,"DwjQuPEADwXRACFD8h8AwvIAAAFwIEYHsL3oAA/wvU9GRgAgIE1PREU6ACAgRURHRToALS0AU09VUkNFJXM6AE1VTFRJAAAAAAAAAAA="],[80665,"AAAAAAAAAAAAAAAAAA=="],[80679,"AAAAAAAAAA=="],[80687,"AAAAAAA="],[80693,"AAAA"],[80706,"//fx/vhxAL8AvwC/"],[80719,"vwC/AL8AvwC/AL8AvwC/AL8AvwC/AL8AvwC/AL8AvwC/AL8AvwC/AL8AvwC/AL8Avw=="],[83926,"//dy+AC/AL8Avw=="],[84228,"Q/aSEsLyAAIAARFcofERABDxEQ+cv9L4NgBBHEgeECmIvw8gcEdD9pMSAQHC8gACUVwBOQUpOL8IRnBHsLUCrwAg//fw/wRGASUAvyhG//fq/6BCA9EBNQQt99EA4AQkIEawvfC1A68t6QAPibBD8hwAQvKgYcLyAADC8g=="],[84353,"AUj2BQZA9sQbSfLZCZH4AKAFeE/2/3jA9gIG4CBBIVIiDiPC8gALwPYCCc34AICwR5IgQSGqIk4j/vcZ/0/27iIAJsD2AQLRIEYhW0bN6QCGyEdD9pMQwvIAAND4QQBF9vBBwPYEAQHrgACDaQEmAS0IvwIm0SCIIT4iACS68QEPGL8mRgCW/ve4/gXrRQBAAAWQCutKAE7yARjN+AigwPYACEAAxSZP8A=="],[84523,"CgOVBJBQRv/3ev9F9vBBwPYEAVH4KhAGrYocT/YBMYNGKEbA9gEBwEcqRk/2/3VA9sQTzekAVEny2QUwRkYhwvIAA8D2AgWoR1hG/vdJ/wNGBZgBJYQZBJgA"],[84614,"AOsGCdEsCL8CJbnx0Q8Yvw1GMEaI"],[84636,"HiIAlf73bP678QQPCtFP9v4jACUwRqohPiLA9gEDAJU+4AC/Q/aTEMLyAAAA60sAsPhJAETycHEA7hAKT+oLEMLyAAEIWg=="],[84707,"6wsRAe4QCrjuQAq47kEake0CKjA="],[84728,"QQoi"],[84732,"AAoQ7hAK/vfj/kDyeGLC8gECAvEMBU7yvHEoRsD2AwHAR9csT/A="],[84771,"BAi/AiQAILnx1w8YvwRGMEaqIT4iK0YAlP73Hv4MPk7yARgAJJUuCvEBCsD2AAh/9G2vT/b/dk/29iJA9sQTzekAZEny2QZD9qhKwPYBApUgRiHC8gADwPYCBsLyAAqwR0P2kxvC8gAL2/g9AEX28EHA9gQBA50B64AA"],[84895,"JgNpCi0IvwIm3fgIkJUgiCE+Ik/w"],[84917,"CLnxCg8YvyZGAJb+99z9mvgAAAEoBtCa+AAAAigIv0/w/zSgRkvydTIKLcD2AgI00AEtJtDtu7jxAA8X0AjrCQTgHgYoCtgU8AEBB9BACBVG//eQ/ipGBCgIv0REYB4JKJ6/QvKgYMLyAAAEcAA="],[85028,"ACSQRwAocdBC8qBgwvIAAAV4ZuC48QEPWNvb+EEA"],[85059,"JAAoWtDL+EFABCRW4Ljx"],[85075,"D0/wAARR0E/wAADIvwEgy/g9AErgqB5GCDBG//dc"],[85106,"6QeBRhTRS/J1MrjxAA9P8AAEwPYCAjnQGesIADbUBCg03IEbGL9BHDABC/gAEC3gS/J1MrjxAA9P8AAEwPYCAiTQufEDDyHcmvgBAGQhC/FJBAAoCL8KITT4GQBB9s1iwPYCArjxAQ+4v4gykEdL8nUyJPgZAAAkwPYCAgbguPH/PwLc2/hBAHCxACQAIAAlkEcgsUPyHADC8gAABXAgRgmwveg="],[85271,"D/C9ASDL+EEAlOcAAAAAAAAAAA=="],[85291,"AA=="],[85293,"AAAAAAAAAAAAAAAAAA=="],[85307,"AAAAAAAAAA=="],[85315,"AAAA"],[85319,"AAAAAAAAAAAAAAA="],[85331,"AA=="],[85333,"AAAAAAA="],[85339,"AAAA"],[85343,"AA=="],[94082,"8Pfs/w=="],[95244,"QvKoYcLy"],[95251,"AUhoC2hCHxLxBA84v3BH8LUDry3pAA+PsEPyIALC8gACASgB8RAEBdAVRgQoHL8lRhRGAOAVRkP21BHC8gABwAcYvwP1lnPN6QwzzekKMw6TCGgBKADw0ID992j6BChA8MuApPUWYAWQpPZoEASQpfEIAAAhAZQDkACVApUIRgaR/fdJ+gQoAPCJgEP21BAGmcLyAA=="],[95400,"AOtBAACJA54Em934CKDd+BSQCZAKmAAhMkacRtNGzkYKnUwZtPXhfyzaZUa09ZZ/2L8VRt34KIA1+DhQCJV1Rri/XUY1+DhQB5VD8iAFwvIABdX4sFlVsd3pCIWoRRHZCZ2QRgeaqkJCRgvYQuAJnaBGCJysQgXSCZ0URgeaqkIiRjnSlygh2x1GsPWWf5i/NUYKnDX4NIBNRji/VUY1+DRAQ/IgBcLyAAXV+LBZNbEJnahFCtkJnaxCB9gg4AmdqEUD0gmdrEIY0gC/ATEBOKnxCAmq8QgKCDsIPg7xCA4L8QgLDPEIDLH1ln8C8QgCltEJ4CBGA+BARgHgCphAGgaaC6lB+CIABZgGmQIwBZACmAExAjACkASYBCkA8QIABJADmADxAg=="],[95696,"A5B/9F2vQ/bUEMLyAACQ+CQ="],[95714,"3ekAVAEoENFD9tQQwvIAAJD4JQALqQE4sPqA8EAJUfgwAM3pCwDN6Q0AQfY8U6T1YW6l9ZZhT/AACMLyAAMN8SwMXPgoUAAgDuvFAqXxlgYAvxRGtvWWf7g="],[95804,"AevFBCRaATYcUggwsPUWb/LRCPEBCAIzDvECDrjxBA8B8QIB4NEPsL3oAA+96PBAcEfU1PC1A68t6QAPkbBM8hQFwvIBBULysGLC8gACVfgUPEPyMwYRaMT2VFazQgnROblV+AwcUbFV+AwMAThF+AwMASEIRhGwvegAD/C9RvIQQcTyAgEJaAL1F2PB88BBgUIIvwLxCAMAKBi/T/SWYAPrAAlV+BAMQ/bQFsLyAAYOkDBoACEJkEzyNkDC8gEAG+AAvwSZEJrM+ABQCmADmUzyFAXB+ADgApnC8gEFCHABmA2ZoPgAgACYAYAMmQWYATEEKQDyfGC70AWQQPJ8YA=="],[96061,"+wBcSENiRuBGMvgYTy1YWPgIDwyR4kZhRpz4ILABkmJG3PgEYBCQWvgQ7xH4HQ8y+Bo/u/EDDw2TzfgQgM3pAhoAkgrYQ/bQEcLyAAEB60sBsfgMoM34PLAD4AyZT/A="],[96157,"Cg+RDPEMAQiRDPEUAQaRDPEcAQeRACFKRs3pCqsU4E/qngBKKE/wAACEvwEgT/AADs34NLDd6QqrsfWVbwHxCAEJ6wECREaM0g+bu/EDDzL4"],[96239,"gBrY"],[96243,"KBjRCZg4sVRFT/ABABLZDpzCRQfSD+BURU/wAQAK0g6cwkUI2BCYCJsB"],[96286,"GGACIE/wAA4A4A6cNUSlQtLT3fgwsC0bMvgbsKVCAtIQmw4="],[96322,"AL8Nmi0bWkRUCBCaDvEBDlMcGkZv818iDOtCAlSEWhwQkm/zXyIM60ICASgO8QEOovgisAXQACif0L7xlg+l0wngBpgAaIZFAdIBIJ7nCJqj8ZQAEGAHmAB4GLEBIE/wAA6T5wiYBZwAaAAiAPW1cAC/gxhv818jDOtDA1uMJPgSMAEysvWWf/PRB5oB"],[96464,"EHBP8AAOeufwtQOvTQ=="],[96478,"BI1D9tQYwvIACJj4JAABKAHRACAm4AAkACYgRv33A/gFRgAg/Pf//4VCGtEgRv33DfiEQjFGGL8BIQQoBPEBBBi/DkYELOjRAC7i0Nj4AAAAKN7R/fcF+AQ4sPqA8EAJAOABIF34BIvwvbC1Aq9D9sgQwvIAAARo//e//3CxACUIJChG/PfP/6BCBfEBBYi/BEYELfXRDiwovw4kIEawvdTUCgAAABkAAAAyAAAAZAAAAPo="],[96658,"AAD0AQAA6AMAAMQJAACIEwAAECcAAKhh"],[96683,"AFDDAACghgEAkNADAA=="],[96697,"oQcAQEIPAAAA"],[96707,"AA=="],[101188,"+vem/g=="],[101314,"+vdu/g=="],[148330,"7/eF+g=="],[148372,"V/w="],[148380,"Wfw="],[148394,"7/ds+g=="],[148456,"MA=="],[148462,"M/w="]],S="54df56cf8c698f6214b673b70fa3ef876dca7a41640dea808c927f0d05c3ab50",N="bc69a22e9f1f18a814075b4a6bbd11e92227d20a0dcdd483397cc42c959e6de1",L=345400;
@@ -77,10 +78,10 @@ function sha(b){let h=[1779033703,3144134277,1013904242,2773480762,1359893119,26
 const r=(x,k)=>x>>>k|x<<32-k,w=new Uint32Array(64);for(let p=0;p<m.length;p+=64){for(let i=0;i<64;i++)w[i]=i<16?v.getUint32(p+i*4):w[i-16]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-7]+(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10);
 let[a,b,c,d,e,f,g,q]=h;for(let i=0;i<64;i++){const t=q+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&b^a&c^b&c)|0;q=g;g=f;f=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0}
 h=h.map((x,i)=>x+[a,b,c,d,e,f,g,q][i]|0)}return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
-function patch(b){if(b.length!==L)return"Это не DS010205.bin версии 01.02.05: размер файла другой.";const s=sha(b);if(s===N)return"Этот файл уже изменён, новые функции в нём есть.";if(s!==S)return"Файл не совпадает с официальным DS010205.bin 01.02.05. Скачай его заново.";
-const o=b.slice();for(const[p,d]of R){const t=atob(d);for(let i=0;i<t.length;i++)o[p+i]=t.charCodeAt(i)}return sha(o)===N?o:"Внутренняя ошибка: результат не сошёлся с контрольной суммой."}
+function patch(b){if(b.length!==L)return"This is not DS010205.bin version 01.02.05: the file size is different.";const s=sha(b);if(s===N)return"This file is already modified and has the new features.";if(s!==S)return"The file does not match the official DS010205.bin 01.02.05. Please download it again.";
+const o=b.slice();for(const[p,d]of R){const t=atob(d);for(let i=0;i<t.length;i++)o[p+i]=t.charCodeAt(i)}return sha(o)===N?o:"Internal error: the result does not match the checksum."}
 if(typeof document!=="undefined"){const M=document.getElementById("msg"),D=document.getElementById("drop"),I=document.getElementById("f");
 async function go(f){if(!f)return;const r=patch(new Uint8Array(await f.arrayBuffer()));if(typeof r==="string"){M.className="bad";M.textContent=r;return}
-const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r],{type:"application/octet-stream"}));a.download="DS010205.bin";document.body.append(a);a.click();a.remove();M.className="ok";M.textContent="Готово: изменённый DS010205.bin сохранён в загрузки. Если браузер дописал к имени (1), переименуй файл обратно в DS010205.bin."}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r],{type:"application/octet-stream"}));a.download="DS010205.bin";document.body.append(a);a.click();a.remove();M.className="ok";M.textContent="Done: the modified DS010205.bin has been saved to your downloads. If the browser added (1) to the name, rename the file back to DS010205.bin."}
 I.onchange=()=>{go(I.files[0]);I.value=""};D.ondragover=e=>{e.preventDefault();D.className="over"};D.ondragleave=()=>D.className="";D.ondrop=e=>{e.preventDefault();D.className="";go(e.dataTransfer.files[0])}}
 </script></body></html>
